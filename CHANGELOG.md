@@ -2,6 +2,7 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.1.0
 
-- Project skeleton and metadata. No functionality yet, no release.
+- First release: screen, ATX, KVM switch, virtual media, Wake-on-LAN, status
+  values, keyboard and mouse actions. English and German.

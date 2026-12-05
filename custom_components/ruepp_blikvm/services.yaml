@@ -1,0 +1,60 @@
+send_text:
+  fields:
+    device_id: &device
+      required: true
+      selector:
+        device:
+          integration: ruepp_blikvm
+    text:
+      required: true
+      selector:
+        text:
+          multiline: true
+    layout:
+      default: en-US
+      selector:
+        select:
+          options:
+            - en-US
+            - de-DE
+send_keys:
+  fields:
+    device_id: *device
+    keys:
+      required: true
+      example: '["ControlLeft", "AltLeft", "Delete"]'
+      selector:
+        object:
+mouse_click:
+  fields:
+    device_id: *device
+    button:
+      default: left
+      selector:
+        select:
+          translation_key: button
+          options:
+            - left
+            - middle
+            - right
+    x:
+      selector:
+        number:
+          min: 0
+          max: 1
+          step: 0.001
+    "y":
+      selector:
+        number:
+          min: 0
+          max: 1
+          step: 0.001
+mouse_scroll:
+  fields:
+    device_id: *device
+    delta:
+      required: true
+      selector:
+        number:
+          min: -127
+          max: 127

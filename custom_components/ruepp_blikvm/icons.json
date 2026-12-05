@@ -1,0 +1,33 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "video_signal": { "default": "mdi:monitor-off", "state": { "on": "mdi:monitor" } },
+      "disk_led": { "default": "mdi:harddisk" }
+    },
+    "button": {
+      "power": { "default": "mdi:power" },
+      "force_off": { "default": "mdi:power-off" },
+      "reset": { "default": "mdi:restart" },
+      "ctrl_alt_del": { "default": "mdi:keyboard-outline" },
+      "wake": { "default": "mdi:lan-pending" }
+    },
+    "select": {
+      "channel": { "default": "mdi:monitor-multiple" },
+      "virtual_media": { "default": "mdi:disc" }
+    },
+    "sensor": {
+      "cpu_usage": { "default": "mdi:cpu-64-bit" },
+      "memory_usage": { "default": "mdi:memory" },
+      "resolution": { "default": "mdi:monitor-screenshot" },
+      "frame_rate": { "default": "mdi:filmstrip" },
+      "clients": { "default": "mdi:account-multiple" },
+      "token_expires": { "default": "mdi:key-alert" }
+    }
+  },
+  "services": {
+    "send_text": { "service": "mdi:form-textbox" },
+    "send_keys": { "service": "mdi:keyboard" },
+    "mouse_click": { "service": "mdi:cursor-default-click" },
+    "mouse_scroll": { "service": "mdi:mouse" }
+  }
+}

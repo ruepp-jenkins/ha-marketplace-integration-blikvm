@@ -1,3 +1,235 @@
 {
-  "title": "Ruepp BliKVM"
+  "title": "Ruepp BliKVM",
+  "config": {
+    "step": {
+      "user": {
+        "title": "BliKVM hinzufügen",
+        "description": "Lege in der Kontoverwaltung der BliKVM-Weboberfläche ein **API-Token** an. Vergib nur, was du brauchst:\n\n- `{view}`: Bildschirm und Status (erforderlich)\n- `{input}`: Tastatur und Maus\n- `{power}`: Einschalttaste und Wake-on-LAN\n- `{force}`: hartes Ausschalten und Reset\n- `{media}`: ISO-Abbilder einbinden\n- `{switch}`: KVM-Kanäle umschalten\n\nDas Konto muss diese Rechte selbst besitzen. `device.configure` ist nicht nötig. Ein Token gilt höchstens 365 Tage; Home Assistant fragt nach einem neuen, wenn es abläuft.",
+        "data": {
+          "url": "Adresse",
+          "api_token": "API-Token",
+          "verify_ssl": "SSL-Zertifikat prüfen"
+        },
+        "data_description": {
+          "url": "Adresse der Weboberfläche, zum Beispiel 192.168.1.20",
+          "api_token": "Wird in Home Assistant gespeichert und nicht mehr an den Browser gesendet.",
+          "verify_ssl": "Nur bei selbstsigniertem Zertifikat in einem vertrauenswürdigen Netz abschalten."
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "description": "Lege in der Kontoverwaltung der BliKVM-Weboberfläche ein **API-Token** an. Vergib nur, was du brauchst:\n\n- `{view}`: Bildschirm und Status (erforderlich)\n- `{input}`: Tastatur und Maus\n- `{power}`: Einschalttaste und Wake-on-LAN\n- `{force}`: hartes Ausschalten und Reset\n- `{media}`: ISO-Abbilder einbinden\n- `{switch}`: KVM-Kanäle umschalten\n\nDas Konto muss diese Rechte selbst besitzen. `device.configure` ist nicht nötig. Ein Token gilt höchstens 365 Tage; Home Assistant fragt nach einem neuen, wenn es abläuft.",
+        "data": {
+          "url": "Adresse",
+          "api_token": "API-Token",
+          "verify_ssl": "SSL-Zertifikat prüfen"
+        },
+        "data_description": {
+          "url": "Adresse der Weboberfläche, zum Beispiel 192.168.1.20",
+          "api_token": "Wird in Home Assistant gespeichert und nicht mehr an den Browser gesendet.",
+          "verify_ssl": "Nur bei selbstsigniertem Zertifikat in einem vertrauenswürdigen Netz abschalten."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neues API-Token erforderlich",
+        "description": "Lege in der Kontoverwaltung der BliKVM-Weboberfläche ein **API-Token** an. Vergib nur, was du brauchst:\n\n- `{view}`: Bildschirm und Status (erforderlich)\n- `{input}`: Tastatur und Maus\n- `{power}`: Einschalttaste und Wake-on-LAN\n- `{force}`: hartes Ausschalten und Reset\n- `{media}`: ISO-Abbilder einbinden\n- `{switch}`: KVM-Kanäle umschalten\n\nDas Konto muss diese Rechte selbst besitzen. `device.configure` ist nicht nötig. Ein Token gilt höchstens 365 Tage; Home Assistant fragt nach einem neuen, wenn es abläuft.",
+        "data": {
+          "api_token": "API-Token"
+        },
+        "data_description": {
+          "api_token": "Wird in Home Assistant gespeichert und nicht mehr an den Browser gesendet."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Verbindung zum Gerät.",
+      "invalid_auth": "Das API-Token wurde abgelehnt. Es ist eventuell abgelaufen oder widerrufen.",
+      "invalid_certificate": "Dem Zertifikat wird nicht vertraut.",
+      "invalid_url": "Gib eine gültige http- oder https-Adresse ein.",
+      "missing_view": "Dem Token fehlt das Recht, den Bildschirm zu sehen."
+    },
+    "abort": {
+      "already_configured": "Dieses Gerät ist bereits eingerichtet.",
+      "unique_id_mismatch": "Dies ist ein anderes Gerät.",
+      "reauth_successful": "Das Token wurde aktualisiert.",
+      "reconfigure_successful": "Die Verbindung wurde aktualisiert."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "video_signal": {
+        "name": "Videosignal"
+      },
+      "usb_connected": {
+        "name": "USB-Tastatur und -Maus"
+      },
+      "power_led": {
+        "name": "Computer eingeschaltet"
+      },
+      "disk_led": {
+        "name": "Festplattenaktivität"
+      }
+    },
+    "button": {
+      "power": {
+        "name": "Einschalttaste"
+      },
+      "force_off": {
+        "name": "Hart ausschalten"
+      },
+      "reset": {
+        "name": "Reset-Taste"
+      },
+      "ctrl_alt_del": {
+        "name": "Strg+Alt+Entf"
+      },
+      "wake": {
+        "name": "{name} aufwecken"
+      }
+    },
+    "camera": {
+      "screen": {
+        "name": "Bildschirm"
+      }
+    },
+    "select": {
+      "channel": {
+        "name": "KVM-Kanal"
+      },
+      "virtual_media": {
+        "name": "Virtuelles Medium",
+        "state": {
+          "none": "Nichts eingebunden"
+        }
+      }
+    },
+    "sensor": {
+      "cpu_temperature": {
+        "name": "CPU-Temperatur"
+      },
+      "cpu_usage": {
+        "name": "CPU-Auslastung"
+      },
+      "memory_usage": {
+        "name": "Speicherauslastung"
+      },
+      "media_free": {
+        "name": "Freier Medienspeicher"
+      },
+      "resolution": {
+        "name": "Auflösung"
+      },
+      "frame_rate": {
+        "name": "Bildrate"
+      },
+      "clients": {
+        "name": "Verbundene Clients"
+      },
+      "token_expires": {
+        "name": "Token läuft ab"
+      },
+      "last_boot": {
+        "name": "Letzter Start"
+      }
+    }
+  },
+  "exceptions": {
+    "missing_view": {
+      "message": "Dem Token fehlt das Recht, den Bildschirm zu sehen."
+    },
+    "missing_input": {
+      "message": "Das Token erlaubt keine Tastatur- und Mauseingaben."
+    },
+    "unknown_device": {
+      "message": "Dieses BliKVM ist nicht verfügbar."
+    },
+    "unsupported_character": {
+      "message": "Das Tastaturlayout kann dieses Zeichen nicht tippen: {character}"
+    },
+    "text_too_long": {
+      "message": "Der Text ist zu lang."
+    },
+    "request_failed": {
+      "message": "BliKVM-Anfrage fehlgeschlagen: {message}"
+    }
+  },
+  "selector": {
+    "button": {
+      "options": {
+        "left": "Links",
+        "middle": "Mitte",
+        "right": "Rechts"
+      }
+    }
+  },
+  "services": {
+    "send_text": {
+      "name": "Text tippen",
+      "description": "Tippt Text auf dem gesteuerten Computer.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Das zu verwendende BliKVM."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Der zu tippende Text."
+        },
+        "layout": {
+          "name": "Tastaturlayout",
+          "description": "Auf dem gesteuerten Computer eingestelltes Layout."
+        }
+      }
+    },
+    "send_keys": {
+      "name": "Tasten drücken",
+      "description": "Drückt Tasten gleichzeitig und lässt sie los.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Das zu verwendende BliKVM."
+        },
+        "keys": {
+          "name": "Tasten",
+          "description": "Tastencodes wie ControlLeft oder KeyC."
+        }
+      }
+    },
+    "mouse_click": {
+      "name": "Klicken",
+      "description": "Klickt, optional an einer Bildschirmposition.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Das zu verwendende BliKVM."
+        },
+        "button": {
+          "name": "Taste",
+          "description": "Maustaste."
+        },
+        "x": {
+          "name": "X",
+          "description": "0 ist der linke, 1 der rechte Rand."
+        },
+        "y": {
+          "name": "Y",
+          "description": "0 ist der obere, 1 der untere Rand."
+        }
+      }
+    },
+    "mouse_scroll": {
+      "name": "Scrollen",
+      "description": "Dreht das Mausrad.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Das zu verwendende BliKVM."
+        },
+        "delta": {
+          "name": "Schritte",
+          "description": "Negative oder positive Scrollrichtung."
+        }
+      }
+    }
+  }
 }

@@ -1,9 +1,9 @@
 """Check the rules of this project that hassfest does not know about."""
 
 import json
+from pathlib import Path
 import re
 import sys
-from pathlib import Path
 
 DOMAIN = "ruepp_blikvm"
 INTEGRATION = Path("custom_components") / DOMAIN

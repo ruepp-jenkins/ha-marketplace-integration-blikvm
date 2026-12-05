@@ -1,3 +1,235 @@
 {
-  "title": "Ruepp BliKVM"
+  "title": "Ruepp BliKVM",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add BliKVM",
+        "description": "Create an **API token** in the account management of the BliKVM web interface. Grant only what you need:\n\n- `{view}`: screen and status (required)\n- `{input}`: keyboard and mouse\n- `{power}`: power button and Wake-on-LAN\n- `{force}`: force off and reset\n- `{media}`: mount ISO images\n- `{switch}`: switch KVM channels\n\nThe account needs these permissions itself. `device.configure` is not needed. A token lasts at most 365 days; Home Assistant asks for a new one when it expires.",
+        "data": {
+          "url": "Address",
+          "api_token": "API token",
+          "verify_ssl": "Verify SSL certificate"
+        },
+        "data_description": {
+          "url": "Address of the web interface, for example 192.168.1.20",
+          "api_token": "Stored in Home Assistant and never sent to the browser again.",
+          "verify_ssl": "Turn off only for a self-signed certificate in a trusted network."
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "description": "Create an **API token** in the account management of the BliKVM web interface. Grant only what you need:\n\n- `{view}`: screen and status (required)\n- `{input}`: keyboard and mouse\n- `{power}`: power button and Wake-on-LAN\n- `{force}`: force off and reset\n- `{media}`: mount ISO images\n- `{switch}`: switch KVM channels\n\nThe account needs these permissions itself. `device.configure` is not needed. A token lasts at most 365 days; Home Assistant asks for a new one when it expires.",
+        "data": {
+          "url": "Address",
+          "api_token": "API token",
+          "verify_ssl": "Verify SSL certificate"
+        },
+        "data_description": {
+          "url": "Address of the web interface, for example 192.168.1.20",
+          "api_token": "Stored in Home Assistant and never sent to the browser again.",
+          "verify_ssl": "Turn off only for a self-signed certificate in a trusted network."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New API token required",
+        "description": "Create an **API token** in the account management of the BliKVM web interface. Grant only what you need:\n\n- `{view}`: screen and status (required)\n- `{input}`: keyboard and mouse\n- `{power}`: power button and Wake-on-LAN\n- `{force}`: force off and reset\n- `{media}`: mount ISO images\n- `{switch}`: switch KVM channels\n\nThe account needs these permissions itself. `device.configure` is not needed. A token lasts at most 365 days; Home Assistant asks for a new one when it expires.",
+        "data": {
+          "api_token": "API token"
+        },
+        "data_description": {
+          "api_token": "Stored in Home Assistant and never sent to the browser again."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the device.",
+      "invalid_auth": "The API token was rejected. It may be expired or revoked.",
+      "invalid_certificate": "The certificate is not trusted.",
+      "invalid_url": "Enter a valid http or https address.",
+      "missing_view": "The token lacks the permission to view the screen."
+    },
+    "abort": {
+      "already_configured": "This device is already set up.",
+      "unique_id_mismatch": "This is a different device.",
+      "reauth_successful": "The token was updated.",
+      "reconfigure_successful": "The connection was updated."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "video_signal": {
+        "name": "Video signal"
+      },
+      "usb_connected": {
+        "name": "USB keyboard and mouse"
+      },
+      "power_led": {
+        "name": "Computer power"
+      },
+      "disk_led": {
+        "name": "Disk activity"
+      }
+    },
+    "button": {
+      "power": {
+        "name": "Power button"
+      },
+      "force_off": {
+        "name": "Force off"
+      },
+      "reset": {
+        "name": "Reset button"
+      },
+      "ctrl_alt_del": {
+        "name": "Ctrl+Alt+Del"
+      },
+      "wake": {
+        "name": "Wake {name}"
+      }
+    },
+    "camera": {
+      "screen": {
+        "name": "Screen"
+      }
+    },
+    "select": {
+      "channel": {
+        "name": "KVM channel"
+      },
+      "virtual_media": {
+        "name": "Virtual media",
+        "state": {
+          "none": "Nothing mounted"
+        }
+      }
+    },
+    "sensor": {
+      "cpu_temperature": {
+        "name": "CPU temperature"
+      },
+      "cpu_usage": {
+        "name": "CPU usage"
+      },
+      "memory_usage": {
+        "name": "Memory usage"
+      },
+      "media_free": {
+        "name": "Free media storage"
+      },
+      "resolution": {
+        "name": "Resolution"
+      },
+      "frame_rate": {
+        "name": "Frame rate"
+      },
+      "clients": {
+        "name": "Connected clients"
+      },
+      "token_expires": {
+        "name": "Token expires"
+      },
+      "last_boot": {
+        "name": "Last boot"
+      }
+    }
+  },
+  "exceptions": {
+    "missing_view": {
+      "message": "The token lacks the permission to view the screen."
+    },
+    "missing_input": {
+      "message": "The token does not allow keyboard and mouse input."
+    },
+    "unknown_device": {
+      "message": "This BliKVM is not available."
+    },
+    "unsupported_character": {
+      "message": "The keyboard layout cannot type: {character}"
+    },
+    "text_too_long": {
+      "message": "The text is too long."
+    },
+    "request_failed": {
+      "message": "BliKVM request failed: {message}"
+    }
+  },
+  "selector": {
+    "button": {
+      "options": {
+        "left": "Left",
+        "middle": "Middle",
+        "right": "Right"
+      }
+    }
+  },
+  "services": {
+    "send_text": {
+      "name": "Type text",
+      "description": "Types text on the controlled computer.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The BliKVM to use."
+        },
+        "text": {
+          "name": "Text",
+          "description": "The text to type."
+        },
+        "layout": {
+          "name": "Keyboard layout",
+          "description": "Layout set on the controlled computer."
+        }
+      }
+    },
+    "send_keys": {
+      "name": "Press keys",
+      "description": "Presses keys together and releases them.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The BliKVM to use."
+        },
+        "keys": {
+          "name": "Keys",
+          "description": "Key codes such as ControlLeft or KeyC."
+        }
+      }
+    },
+    "mouse_click": {
+      "name": "Click",
+      "description": "Clicks, optionally at a position on the screen.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The BliKVM to use."
+        },
+        "button": {
+          "name": "Button",
+          "description": "Mouse button."
+        },
+        "x": {
+          "name": "X",
+          "description": "0 is the left edge, 1 the right edge."
+        },
+        "y": {
+          "name": "Y",
+          "description": "0 is the top edge, 1 the bottom edge."
+        }
+      }
+    },
+    "mouse_scroll": {
+      "name": "Scroll",
+      "description": "Turns the mouse wheel.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The BliKVM to use."
+        },
+        "delta": {
+          "name": "Steps",
+          "description": "Negative or positive scroll direction."
+        }
+      }
+    }
+  }
 }

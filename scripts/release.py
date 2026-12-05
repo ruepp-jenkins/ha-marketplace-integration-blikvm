@@ -4,12 +4,12 @@ The Marketplace installs the repository content at the release tag, so no asset
 is needed. Version 0.0.0 means "not releasable yet".
 """
 
+from collections.abc import Callable
 import json
 import os
-import urllib.request
-from collections.abc import Callable
 from pathlib import Path
 from typing import Any
+import urllib.request
 
 BASE = "https://api.github.com/repos/ruepp-jenkins/ha-marketplace-integration-blikvm"
 MANIFEST = Path("custom_components/ruepp_blikvm/manifest.json")

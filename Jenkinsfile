@@ -21,7 +21,13 @@ pipeline {
         stage('Check') {
             steps {
                 checkout scm
-                sh 'docker build --pull --target release -t "$IMAGE" .'
+                // All images are public. An empty Docker config keeps stale registry logins
+                // of the agent out: ghcr.io rejects those even for public images.
+                sh '''
+                    export DOCKER_CONFIG="$(mktemp -d)"
+                    trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+                    docker build --pull --target release -t "$IMAGE" .
+                '''
             }
         }
         stage('Release') {

@@ -1,0 +1,47 @@
+{
+  "auth/me": {
+    "authEnabled": true,
+    "exp": 1830000000,
+    "permissions": ["kvm.view", "kvm.input", "host.power", "host.power.force", "media.use", "switch.select"],
+    "role": "admin",
+    "username": "demo"
+  },
+  "session/status": {
+    "atxStatus": { "isActive": true, "ledHDD": false, "ledPwr": true },
+    "hidStatus": { "connection": { "usbState": "configured" } },
+    "system": {
+      "board": { "model": "BliKVM v4", "serial": "TEST123" },
+      "mem": { "actual": 600000000, "total": 1000000000 },
+      "os": { "release": "3.1.0" }
+    },
+    "systemInfo": { "clientsConnected": 1, "cpuUsagePercent": 29.2, "temperature": 45.0, "uptimeSeconds": 3600 },
+    "videoStatus": { "capturedFps": 30, "height": 1080, "isActive": true, "sourceOnline": true, "width": 1920 }
+  },
+  "switch": {
+    "isActive": true,
+    "activeSwitchId": 2,
+    "items": [
+      { "id": 1, "channelStatus": "inactive", "activeChannel": 0, "channelCount": 4, "channels": [] },
+      {
+        "id": 2,
+        "channelStatus": "confirmed",
+        "activeChannel": 2,
+        "channelCount": 3,
+        "channels": [{ "id": 1, "title": "1" }, { "id": 2, "title": "server" }, { "id": 3, "title": "desktop" }]
+      }
+    ]
+  },
+  "msd/state": {
+    "mounted": { "name": "", "cdrom": false, "readOnly": false },
+    "storage": { "avail": 160000000000, "total": 250000000000, "used": 90000000000 }
+  },
+  "msd/images": {
+    "items": [
+      { "name": "rescue.iso", "size": 1000, "kind": "image" },
+      { "name": "Debian.iso", "size": 1000, "kind": "image" },
+      { "name": "virtual_disk.img", "size": 1000, "kind": "image" },
+      { "name": "half.iso", "size": 10, "kind": "uploading" }
+    ]
+  },
+  "wol": { "items": [{ "name": "NAS", "mac": "AA:BB:CC:DD:EE:FF" }] }
+}
