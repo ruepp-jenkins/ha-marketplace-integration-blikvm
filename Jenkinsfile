@@ -28,7 +28,7 @@ pipeline {
             // Never for pull requests: they must not reach the token.
             when {
                 allOf {
-                    branch 'main'
+                    branch 'master'
                     not { changeRequest() }
                 }
             }
