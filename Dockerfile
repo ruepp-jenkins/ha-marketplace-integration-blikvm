@@ -5,7 +5,7 @@ RUN /usr/src/homeassistant/script/hassfest/docker/entrypoint.sh
 
 FROM python:3.14-slim AS check
 # Pins Home Assistant as well.
-RUN pip install --no-cache-dir pytest-homeassistant-custom-component==0.13.375 ruff==0.15.0
+RUN pip install --no-cache-dir pytest-homeassistant-custom-component==0.13.375 ruff==0.17.7
 # The camera component needs its own requirements, in the versions Home Assistant pins.
 RUN python -c "import json, pathlib, homeassistant as ha; \
     manifest = pathlib.Path(ha.__path__[0], 'components/camera/manifest.json'); \
